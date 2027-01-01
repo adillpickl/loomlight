@@ -1,25 +1,50 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loomlight — Textile lighting studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#191a19;color:#f6f2e9;font:14px Arial,sans-serif;--gold:#ffc790;--line:#ffffff20}button,input{font:inherit;cursor:pointer}button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#ffffff12}button:active{transform:scale(.98)}.gold{background:var(--gold);color:#241c14;border:none;font-weight:600}.gold:hover{background:#ffdbb5}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:74px;padding:0 30px;border-bottom:1px solid var(--line)}.logo{font:26px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:12px}.logo small{font:13px Arial;color:#b4b4ad;letter-spacing:0;border-left:1px solid var(--line);padding-left:18px;margin-left:7px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.logo svg{color:var(--gold);width:34px;height:36px}main{display:grid;grid-template-columns:1fr 350px;min-height:calc(100dvh - 74px)}section{position:relative;overflow:hidden;min-height:630px}#art{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#art:active{cursor:grabbing}.top,.bottom{position:absolute;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center}.top{top:26px}.bottom{bottom:24px;color:#d1cbc0;font-size:12px}.switch{border:1px solid var(--line);background:#161615a6;border-radius:10px;display:flex;padding:4px}.switch button{font-size:13px;border:none;color:#bbb9b3;padding:9px 14px}.switch .on{color:white;background:#ffffff20}#shuffle{background:#16161591}#hint{display:flex;align-items:center;gap:8px}.bottom button{background:#18181899}aside{background:#1e1f1e;border-left:1px solid var(--line);padding:26px 25px;display:flex;flex-direction:column;justify-content:center;gap:20px}h1{font:32px Georgia;margin:0;letter-spacing:-1px}h2{font:11px Arial;text-transform:uppercase;letter-spacing:1.65px;color:#b7b6af;margin:0 0 15px}.patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.patterns button{flex-direction:column;padding:9px 0;font-size:12px;color:#c2bfb7;gap:5px}.patterns canvas{width:48px;height:44px}.patterns .on{border-color:var(--gold);color:var(--gold);background:#ffc7900b}article,footer{border-top:1px solid var(--line);padding-top:20px}label{display:block;font-size:13px}output{color:var(--gold);font:12px monospace}input[type=range]{display:block;appearance:none;width:100%;height:4px;margin:13px 0 19px;border-radius:5px;background:linear-gradient(to right,var(--gold) var(--val),#494944 var(--val))}input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#ffdbb7}input::-moz-range-thumb{background:#ffdbb7;border:0;border-radius:50%}label:last-child input{margin-bottom:5px}footer{color:#bdbbb5;font-size:12px}#reset{border:none;padding:6px;color:#cbc8bf;font-size:12px}dialog{color:inherit;background:#242524;border:1px solid #555;border-radius:16px;width:min(94vw,470px);padding:25px}dialog::backdrop{background:#0009}p{line-height:1.55;color:#cccac2}dialog button.download{display:flex;width:100%;margin-top:10px}#sample{width:100%;height:126px;background:#161615;border-radius:9px}#temp{background:linear-gradient(90deg,#ffab52,#fff6df,#c6deff)}#power.on{color:var(--gold)}@media(max-width:800px){main{display:block}section{height:62dvh;min-height:430px}aside{border-top:1px solid var(--line);padding:22px}header{height:62px;padding:0 14px}.logo small,.hide{display:none}.logo{font-size:22px;gap:6px}.top,.bottom{left:13px;right:13px}.top{top:12px}.bottom{bottom:12px}.switch button,button{padding:9px 10px;font-size:12px}.patterns button{flex-direction:row;flex-wrap:wrap}.row{gap:6px}}
+
+#stage{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#forms svg{width:44px;height:40px;stroke-width:1.35}
+#legacy{padding:3px 0;border:none;font-size:12px;color:#ded4c8}
+#legacy.on,#spin.on{color:var(--gold)}
+#classic[hidden]{display:none}
+#classic{margin-top:10px}
+#tools{display:flex;align-items:center;gap:8px}
+#tools button{height:37px;white-space:nowrap}
+#tools .switch{padding:0}
+#tools .switch button{padding:0 10px;height:35px;background:none}
+#tools .switch button:hover{background:#ffffff1a}
+#tools.simple .switch{display:none}
+#minus,#plus{font-size:18px}
+#hint{position:absolute;bottom:78px;left:30px;color:#ccc;font-size:12px;text-shadow:0 1px 4px #000}
+aside{gap:16px;padding:20px 24px}
+article,footer{padding-top:16px}input[type=range]{margin:11px 0 15px}
+@media(max-width:800px){#hint{left:15px;bottom:60px;font-size:11px}aside{padding:18px}#tools button{padding:6px 9px}#tools .switch button{padding:0 8px}#forms button{flex-direction:column}}
+@media(max-width:380px){#tools{gap:4px}#tools .switch button{padding:0 5px}.bottom{gap:4px}}
+@media(max-width:800px) and (min-height:650px){
+ section{position:sticky;top:0;z-index:1;height:55dvh;min-height:360px;background:#191917}
+ aside{position:relative}
+}
+#hint{pointer-events:none}
 </style>
 <header><div class="logo"><svg viewBox="0 0 36 36" id="mark"></svg>Loomlight<small>Textile lighting studio</small></div><div class="row"><button id="snap"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span class="hide">Save image</span></button><button class="gold" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export pattern</button></div></header>
-<main><section><canvas id="art"></canvas><div class="top"><div class="switch"><button id="shade" class="on">3D shade</button><button id="flat">Flat pattern</button></div><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Generate</button></div><div class="bottom"><span id="hint"></span><button id="power" class="on"></button></div></section>
-<aside><div class="row"><h1>Shade design</h1><div><button style="font-size:12px;padding:6px" id="loadBtn">Load</button><input type="file" accept=".json" hidden id="file"><button id="reset">↺ &nbsp; Reset</button></div></div><div><h2>Pattern</h2><div class="patterns" id="patterns"></div></div><article id="form"><h2>Geometry</h2></article><article id="light"><h2>Light source</h2></article><footer>Flat panel <span>480 × 180 mm</span></footer></aside></main>
-<dialog id="modal"><div class="row"><h1>Fabrication study</h1><button id="closeBtn">✕</button></div><p id="info"></p><canvas id="sample"></canvas><p>Start with the 1.2 mm thick sample. At 0.2 mm layers, pause after layer 3, secure open mesh flat and clear of the toolhead, then resume. Check slicer paths, adhesion and bending before scaling up.</p><p>The shade is a visual concept. Form it with supports or tension. Mounts, seams and lamp hardware are excluded. Use a cool LED with clearance and verify temperatures.</p><button class="download gold" id="stl">Download sample STL</button><button class="download" id="svgBtn">Download full panel SVG</button><button class="download" id="recipe">Save design settings</button></dialog>
+<main><section><canvas id="stage" aria-label="Interactive three-dimensional lamp"></canvas><canvas id="art"></canvas><div class="top"><div class="switch"><button id="shade" class="on">3D shade</button><button id="flat">Flat pattern</button></div><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Generate</button></div><span id="hint"></span><div class="bottom"><div id="tools"><button id="spin"></button><div class="switch"><button aria-label="Zoom out" id="minus">−</button><button id="ratio" title="Reset view" aria-label="Reset view"></button><button aria-label="Zoom in" id="plus">+</button></div></div><button id="power" class="on"></button></div></section>
+<aside><div class="row"><h1>Shade design</h1><div><button style="font-size:12px;padding:6px" id="loadBtn">Load</button><input type="file" accept=".json" hidden id="file"><button id="reset">↺ &nbsp; Reset</button></div></div><div><div class="row" style="margin-bottom:10px"><h2 style="margin:0">Form</h2><button id="legacy">Classic tiles</button></div><div id="forms" class="patterns"></div><div id="classic" hidden><div class="patterns" id="patterns"></div></div></div><article id="form"><h2>Geometry</h2></article><article id="light"><h2>Light source</h2></article><footer>Flat panel <span>480 × 180 mm</span></footer></aside></main>
+<dialog id="modal"><div class="row"><h1>Fabrication study</h1><button id="closeBtn">✕</button></div><p id="info"></p><canvas id="sample"></canvas><p>Test a small swatch first. The STL includes the raised profile. Keep the pieces in place when slicing. At 0.2 mm layers, pause after layer 3, secure open mesh flat and clear of the toolhead, then resume. Check slicer paths, adhesion and bending before scaling up.</p><p>The shade is a visual concept. Form it with supports or tension. Mounts, seams and lamp hardware are excluded. Use a cool LED with clearance and verify temperatures.</p><button class="download gold" id="stl">Download sample STL</button><button class="download" id="svgBtn">Download flat outlines SVG</button><button class="download" id="full">Full relief STL · 480 × 180 mm</button><button class="download" id="recipe">Save design settings</button></dialog>
 <script>
 const $=id=>document.getElementById(id), art=$('art'), ctx=art.getContext('2d'),pi=Math.PI,{sin,cos,abs,max,min}=Math
 $('mark').innerHTML=Array.from({length:7},(_,i)=>'<ellipse cx="18" cy="18" rx="6" ry="16" stroke-width="1.1" transform="rotate('+i*26+' 18 18)"/>').join('')
-const names=['Ripple','Facet','Reed','Petal'],defaults={type:0,count:60,rows:12,wave:16,twist:12,gap:1.4,temp:2700,level:86}
+const names=['Ripple','Facet','Reed','Petal'],defaults={type:0,count:60,rows:12,wave:16,twist:12,gap:1.4,temp:2700,level:86,form:0,height:20}
 let s={...defaults},angle=0,lit=true,flat=false,queue=false
-const fields=[['count','Columns',32,80,2,''],['rows','Rows',6,24,2,''],['wave','Wave depth',0,24,1,' mm'],['twist','Twist',-60,60,1,'°'],['gap','Nominal gap',1,3,.1,' mm'],['temp','Temperature',2000,6000,100,' K'],['level','Brightness',0,100,1,'%']]
-function draw(){if(!queue){queue=true;requestAnimationFrame(()=>{queue=false;render()})}}
+const fields=[['count','Columns',32,80,2,''],['rows','Rows',6,24,2,''],['wave','Wave depth',0,24,1,' mm'],['twist','Twist',-60,60,1,'°'],['gap','Nominal gap',1,3,.1,' mm'],['temp','Temperature',2000,6000,100,' K'],['level','Brightness',0,100,1,'%'],['height','Light position',-34,74,2,' mm']]
 function sync(){
+ configure()
  fields.forEach(([k,n,a,b,d,u])=>{let el=$(k);el.value=s[k];el.style.setProperty('--val',100*(s[k]-a)/(b-a)+'%');$(k+'Val').value=s[k]+u})
  ;[...$('patterns').children].forEach((el,i)=>el.classList.toggle('on',s.type===i))
  $('power').innerHTML='<svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></svg>Light '+(lit?'on':'off')
  $('power').classList.toggle('on',lit);$('power').style.visibility=flat?'hidden':'visible'
  $('flat').classList.toggle('on',flat);$('shade').classList.toggle('on',!flat)
- $('hint').innerHTML=flat?'480 × 180 mm · '+s.count*s.rows+' pieces':'<svg viewBox="0 0 24 24"><path d="M4 9a10 5 0 1 1 4 7m-3-4 3 4-4 3"/></svg>Drag to rotate'
+ motion()
  art.style.cursor=flat?'default':'grab';draw()
 }
 fields.forEach(([k,n,a,b,d,u],i)=>{
@@ -31,7 +56,7 @@ function tile(i,j){
  return pts.map(([u,v])=>[x+a*u,y+b*v])
 }
 function shift(y){return s.wave*sin(y*pi/90)+s.twist*480/360*(y/180-.5)}
-function pieces(){
+function classicPieces(){
  let out=[]
  for(let j=0;j<s.rows;j++)for(let i=0;i<s.count;i++){
  // Use an affine shear per cell so even narrow petal facets stay convex.
@@ -56,9 +81,449 @@ function size(c){
 function plan(c,w,h,polys,x,y,W,H){
  let a=min(w*.88/W,h*.72/H);c.save();c.translate((w-W*a)/2,(h-H*a)/2);c.scale(a,a);c.translate(-x,-y)
  c.strokeStyle='#ffffff30';c.lineWidth=1/a;c.strokeRect(x,y,W,H)
- c.fillStyle='#ffce99';for(let p of polys){path(c,p);c.fill()}c.restore()
+ for(let p of polys){
+  let [x,y]=center(p)
+  if(s.form===0){
+   let g=c.createLinearGradient(0,p[0][1],0,p[2][1])
+   for(let j=0;j<=48;j++){
+    let depth=finDepth(x,mix(p[0][1],p[2][1],j/48))
+    g.addColorStop(j/48,'hsl(31,85%,'+(47+depth*1.3)+'%)')
+   }
+   c.fillStyle=g
+  }else c.fillStyle='#ffce99'
+  path(c,p);c.fill()
+  if(s.form===1||s.form===3){
+   c.fillStyle=s.form===1?'hsl(31,78%,'+(57+20*sin(21*x+13*y))+'%)':'#e8985e'
+   path(c,inset(p,s.form===1?.72:.87));c.fill()
+  }
+ }
+ c.restore()
+}
+// Coordinates in millimetres. The same closed triangle shells feed the preview and STL.
+const forms=['Flute','Shard','Fold','Bloom']
+const presets=[
+ [96,4,18,18,1.4], [20,8,15,12,2], [18,8,20,48,1.2], [32,10,20,-42,1.6]
+]
+function choose(i){
+ s.form=i
+ if(i===4){Object.assign(s,defaults,{form:4,temp:s.temp,level:s.level,height:s.height,type:s.type})}
+ else [s.count,s.rows,s.wave,s.twist,s.gap]=presets[i]
+ sync()
+}
+function designName(){return s.form===4?names[s.type]:forms[s.form]}
+function configure(){
+ const classic=s.form===4
+ $('classic').hidden=!classic
+ $('legacy').classList.toggle('on',classic)
+ ;[...$('forms').children].forEach((e,i)=>e.classList.toggle('on',i===s.form))
+ const range=[[52,112,2,6],[12,28,5,14],[10,28,4,14],[16,44,5,16],[32,80,6,24]][s.form]
+ const labels=[
+ ['Fins','Waves','Fin depth'],['Cells across','Rows','Relief'],['Pleats','Tiers','Fold depth'],['Petals across','Rows','Petal lift'],['Columns','Rows','Wave depth']
+ ][s.form]
+ for(let i=0;i<3;i++){
+  let f=fields[i],e=$(f[0])
+  e.parentNode.firstChild.firstChild.nodeValue=labels[i]
+  if(i<2){e.min=f[2]=range[2*i];e.max=f[3]=range[2*i+1];e.step=f[4]=i===1&&[0,1,3].includes(s.form)?1:2}
+ }
+}
+const icons=[
+ 'M5 2C14 14 -2 19 5 30S6 39 5 44',
+ 'M1 3L14 1 18 13 9 22 1 16Z M17 1L33 2 31 14 21 12Z M36 2L47 1 46 18 35 13Z M11 24L20 16 30 18 31 31 17 35Z M34 17L47 21 44 35 34 31Z M1 20L7 24 14 38 1 44Z M16 39L32 34 44 39 43 44 16 44Z',
+ 'M1 2L13 22 25 2 37 22 47 2 M1 2L25 2 47 2M1 2L1 42 13 22 37 22 47 42 47 2 M1 42L25 42 13 22M25 42L37 22M25 42L47 42M25 2V42',
+ 'M0 21Q0 6 14 1Q16 16 0 21Z'
+]
+forms.forEach((n,i)=>{
+ const el=document.createElement('button')
+ let lines=''
+ for(let y=0;y<(i===3?2:1);y++)for(let x=0;x<([7,1,1,3][i]);x++)
+ lines+='<path transform="translate('+x*(i===0?6.3:16)+' '+y*22+')" d="'+icons[i]+'"/>'
+ el.innerHTML='<svg viewBox="0 0 48 44">'+lines+'</svg>'+n
+ el.onclick=()=>choose(i);$('forms').append(el)
+})
+$('legacy').onclick=()=>choose(s.form===4?0:4)
+const mix=(a,b,t)=>a+(b-a)*t
+function center(p){return [0,1].map(k=>p.reduce((r,v)=>r+v[k],0)/p.length)}
+function inset(p,f){let [x,y]=center(p);return p.map(([u,v])=>[mix(x,u,f),mix(y,v,f)])}
+function cells(){
+ // Clip each jittered seed cell to the perpendicular bisectors of nearby seeds.
+ let seed=4832
+ function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+ let w=480/s.count,h=180/s.rows,points=[],out=[]
+ for(let j=0;j<s.rows;j++)for(let i=0;i<s.count;i++)
+  points.push([(i+.18+.64*random())*w,(j+.18+.64*random())*h])
+ for(let [x,y] of points){
+  let p=[[0,0],[480,0],[480,180],[0,180]]
+  for(let [u,v] of points){
+   let dx=u-x,dy=v-y,d=Math.hypot(dx,dy)
+   if(!d||d>2.5*Math.hypot(w,h))continue
+   let next=[],side=([a,b])=>(a-x)*dx+(b-y)*dy-d*(d-s.gap)/2
+   p.forEach((a,k)=>{
+    let b=p[(k+1)%p.length],l=side(a),r=side(b)
+    if(l<=0)next.push(a)
+    if((l>0)!==(r>0))next.push(a.map((z,i)=>mix(z,b[i],l/(l-r))))
+   });p=next
+  }
+  out.push(p.map(([u,v])=>[s.gap/2+u*(480-s.gap)/480,s.gap/2+v*(180-s.gap)/180]))
+ }
+ return out
+}
+function pieces(){
+ if(s.form===4)return classicPieces()
+ if(s.form===1)return cells()
+ let w=480/s.count,h=180/s.rows,g=s.gap,out=[]
+ for(let i=0;i<s.count;i++){
+  let x=i*w
+  if(s.form===0){out.push([[x+g/2,0],[x+w-g/2,0],[x+w-g/2,180],[x+g/2,180]]);continue}
+  for(let j=0;j<s.rows;j++){
+   let y=j*h
+   if(s.form===2){
+    let p=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]]
+    if(j%2)p.push(p.shift())
+    let f=1-g*(w+h+Math.hypot(w,h))/(w*h)
+    for(let t of [[0,1,2],[0,2,3]])out.push(inset(t.map(k=>p[k]),f))
+   }else{
+    let p=[[0,.82],[.08,.4],[.4,.12],[.95,0],[1,.36],[.85,.71],[.55,.94],[.08,1]]
+    out.push(p.map(([a,b])=>[x+g/2+(w-g)*a,y+g/2+(h-g)*b]))
+   }
+  }
+ }
+ return out
+}
+function finDepth(x,y){
+ let a=x*pi/240,t=y/180
+ return 2+s.wave*(.67+.39*cos(2*pi*s.rows*t+1.55*sin(3*a+t*s.twist*.05))+.26*cos(5*a+5*t))
+}
+function solids(polys,emit,preview=false){
+ const tri=(a,b,c,m=0)=>emit(a,b,c,m)
+ function band(a,b,m){
+  for(let i=0;i<a.length;i++){
+   let j=(i+1)%a.length
+   let material=preview&&s.form===0&&i===2?7:m
+   tri(a[i],a[j],b[j],material);tri(a[i],b[j],b[i],material)
+  }
+ }
+ function cap(p,reverse){
+  for(let i=1;i<p.length-1;i++)reverse?tri(p[0],p[i+1],p[i],1):tri(p[0],p[i],p[i+1])
+ }
+ for(let p of polys){
+  let [x,y]=center(p)
+  if(s.form===0){
+   // Cross sections in XZ, connected along Y. Reverse order to face -Y at the start.
+   let [l,t]=p[0],[r,b]=p[2],prev
+   let steps=Math.ceil((b-t)/(preview?2.5:1.5))
+   for(let k=0;k<=steps;k++){
+    let v=mix(t,b,k/steps),z=finDepth(x,v),d=min(.32,(r-l)*.2)
+    let ring=preview?[[l,v,0],[r,v,0],[r,v,z],[l,v,z]]:[[l,v,0],[r,v,0],[r,v,z-.32],[r-d,v,z],[l+d,v,z],[l,v,z-.32]]
+    if(prev)band(ring,prev,2);else cap(ring,false)
+    prev=ring
+   }
+   cap(prev,true);continue
+  }
+  let base=p.map(a=>[...a,0]),rim=p.map(a=>[...a,1.2])
+  cap(base,true);band(base,rim,2)
+  if(s.form===4||s.wave===0){cap(rim,false);continue}
+  let z=s.wave*(s.form===1?.56+.37*sin(21*x+13*y):s.form===2?.10:.55)
+  let top=inset(p,[1,.72,.95,.87][s.form]).map(([a,b])=>[a,b,1.2+z*(s.form===3?1+(y-b)*s.rows/180:1)])
+  band(rim,top,2);cap(top,false)
+ }
+}
+// Form the printed sheet around a virtual support. Keep flat coordinates for the unfolding view.
+function wrap([x,y,z]){
+ let v=y/180,a=(x-240)*pi/240,r
+ if(s.form===0){
+  r=56+1.8*cos(s.rows*2*pi*v+sin(3*a))
+  a+=s.twist*pi/180*(v-.5)
+ }else if(s.form===1){
+  r=52+27*sin(pi*v)+.25*s.wave*cos(4*a-3*v)
+  a+=s.twist*pi/180*(v-.5)
+ }else if(s.form===2){
+  let i=Math.round(x*s.count/480),j=Math.round(v*s.rows)
+  r=65+s.wave*((i+j)%2?1:-.83)
+  a+=s.twist*pi/180*(v-.5)
+ }else if(s.form===3){
+  a+=s.twist*pi/90*(v-.5)
+  r=43+35*sin(pi*v)+.59*s.wave*cos(7*a-7*v)*sin(pi*v)
+ }else r=72+s.wave*(.57*cos(5*a+v*4.7+s.twist*v*.03)+.36*sin(v*pi*3+.3))
+ return [(r+z)*sin(a),112-y,(r+z)*cos(a)]
+}
+function buildScene(polys){
+ let data=[],put=(v,m,p=[0,0,0])=>data.push(...v,m,...p)
+ let cache=new Map()
+ function wrapped(p,m){
+  let v=cache.get(p);if(!v){v=wrap(p);cache.set(p,v)}
+  if(m===7){
+   let x=(Math.floor(p[0]*s.count/480)+.5)*480/s.count
+   let a=wrap([x,p[1]-.2,finDepth(x,p[1]-.2)]),b=wrap([x,p[1]+.2,finDepth(x,p[1]+.2)])
+   let slope=(Math.hypot(b[0],b[2])-Math.hypot(a[0],a[2]))/.4
+   put(v,m,[p[0],slope,p[2]])
+  }else put(v,m,p)
+ }
+ solids(polys,(a,b,c,m)=>{wrapped(a,m);wrapped(b,m);wrapped(c,m)},true)
+ // Woven backing. Match the diagonals of the folded panels.
+ const n=s.form===2?s.count:120,h=s.form===2?s.rows:32
+ for(let i=0;i<n;i++)for(let j=0;j<h;j++){
+  let at=(u,v)=>[480*u/n,180*v/h,-.38]
+  let p=[at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1)]
+  if(j%2)p.push(p.shift())
+  for(let k of [0,1,2,0,2,3])wrapped(p[k],3)
+ }
+ let sheet=data.length/7
+ function lathe(profile,m){
+  for(let j=1;j<profile.length;j++)for(let i=0;i<128;i++){
+   function vertex([r,y],k){let a=pi*k/64;return [r*sin(a),y,r*cos(a)]}
+   let a=profile[j-1],b=profile[j],p=[vertex(a,i),vertex(a,i+1),vertex(b,i+1),vertex(b,i)]
+   for(let k of [0,1,2,0,2,3])put(p[k],m)
+  }
+ }
+ lathe([[0,-112],[48,-112],[51,-110],[51,-93],[50.7,-92],[49.6,-91],[48,-90.5],[0,-90.5]],4)
+ lathe([[0,-111],[49.8,-111],[51,-109],[51,-108],[0,-108]],5)
+ lathe([[0,-90.5],[16,-90.5],[16,-89],[14,-88],[10,-88],[10,-23],[20,-21],[20,-14],[0,-14]],5)
+ lathe([[0,-15],[19,-15],[21,-11],[21,53],[20,58],[17,63],[12,66],[7,68],[0,69]],6)
+ return {data:new Float32Array(data),sheet}
+}
+const stage=$('stage')
+let gl=stage.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:true})
+const common=`#version 300 es
+precision highp float;
+uniform vec3 eye,rightAxis,upAxis,look,lightColor;
+uniform vec2 screen,viewScale;
+uniform float lightPower,unroll,sourceY,twist,form;
+`
+const vertex=common+`
+in vec3 xyz,pattern;
+in float material;
+out vec3 pos,uvz;
+flat out int kind;
+void main(){
+ kind=int(material);
+ uvz=pattern;
+ float yy=kind==7?xyz.y-22.:90.-pattern.y;
+ pos=mix(xyz,vec3(pattern.x-240.,yy,pattern.z*.08),unroll);
+ vec3 d=pos-eye;
+ float z=dot(d,look);
+ gl_Position=vec4(dot(d,rightAxis)*viewScale.x,dot(d,upAxis)*viewScale.y,z*1.01-10.,z);
+}`
+const fragment=common+`
+in vec3 pos,uvz;
+flat in int kind;
+out vec4 color;
+float sat(float x){return clamp(x,0.,1.);}
+void main(){
+ vec3 N=normalize(cross(dFdx(pos),dFdy(pos)));
+ vec3 V=normalize(eye-pos);
+ if(kind==7){
+  vec2 axis=normalize(pos.xz);
+  N=normalize(vec3(axis.x,uvz.y,axis.y));
+  if(dot(N,V)<0.)N=-N;
+ }
+ vec3 delta=vec3(0,sourceY,0)-pos;
+ vec3 L=normalize(delta);
+ float fall=lightPower*8100./(2600.+dot(delta,delta));
+ float key=sat(dot(N,normalize(vec3(-.65,.72,.36))));
+ float rim=pow(1.-sat(dot(N,V)),3.);
+ float glint=pow(sat(dot(N,normalize(V+vec3(-.62,.75,.32)))),22.);
+ float diffuse=dot(N,L);
+ vec3 c;
+ if(kind<=3||kind==7){
+  float weave=sin(uvz.x*6.28)*sin(uvz.y*6.28);
+  if(kind==3){
+   c=vec3(.18,.17,.15)+lightColor*fall*(1.6+.26*weave);
+   c=mix(c,vec3(.12),unroll);
+  }else{
+   float edge=(kind==2||kind==7)?1.:0.;
+   float depth=form==0.?clamp(uvz.z/19.,0.,1.):1.;
+   float ao=mix(1.,.42+.58*depth,edge);
+   float stripe=.992+.008*cos(uvz.z*12.);
+   float back=pow(sat(-diffuse),1.5);
+   float transmission=.155+.79*back+.65*sat(diffuse)+.35*rim;
+   if(form==1.)transmission*=kind==0?.27:.85;
+   if(form==0.)transmission*=1.39-.52*depth;
+   if(form==2.)transmission*=.75;
+   c=vec3(.94,.89,.81)*(.23+.48*key+.16*rim+.24*glint)*(1.-.44*lightPower);
+   c+=fall*lightColor*transmission;
+   c*=ao*stripe;
+   c=mix(c,vec3(1.,.78,.55),unroll);
+  }
+ }else if(kind==4){
+  float grain=sin(pos.y*2.+pos.x*.08+sin(pos.x*.14)+sin(pos.y*13.)*.3);
+  if(N.y>.8)grain=sin(length(pos.xz+vec2(12.,4.))*3.);
+  c=vec3(.58,.345,.18)*(.45+.58*key+.045*grain+.22*rim+.25*glint);
+  c+=vec3(.55,.35,.21)*lightColor*fall*(.14+.55*sat(diffuse));
+ }else if(kind==5){
+  float streak=pow(sat(dot(N.xz,vec2(-.43,.90))),22.);
+  c=vec3(.81,.56,.27)*(.18+.39*key+.8*glint+streak+.42*rim)+lightColor*fall*.18;
+ }else{
+  c=vec3(.56+.24*key)+lightColor*lightPower*(1.4-.55*rim);
+ }
+ color=vec4(c,1.);
+}`
+const ground=common+`
+uniform sampler2D layoutMap;
+out vec4 color;
+void main(){
+ vec2 ndc=gl_FragCoord.xy/screen*2.-1.;
+ vec2 q=ndc/viewScale;
+ vec3 ray=normalize(look+q.x*rightAxis+q.y*upAxis);
+ float glow=exp(-dot(q,q)*14.);
+ vec3 c=vec3(.085,.084,.083)+.055*glow+lightColor*lightPower*glow*.45;
+ if(ray.y<-.0001){
+  vec3 p=eye+ray*((-112.-eye.y)/ray.y);
+  float d=length(p.xz);
+  float a=atan(p.x,p.z);
+  float r=form==0.?56.:form==1.?69.:form==2.?65.:72.;
+  float hitY=sourceY-(sourceY+112.)*r/max(d,1.);
+  float v=(112.-hitY)/180.;
+  float u=.5+(a-twist*(v-.5))/6.283185;
+  float gap=textureLod(layoutMap,vec2(u,v),3.35).r;
+  float pool=1.-smoothstep(.82,1.12,1./max(v,.01));
+  float open=mix(.24+gap*.60,.59,pool);
+  float shadow=smoothstep(49.,72.,d);
+  vec3 table=vec3(.16,.15,.14)*(.28+.72*shadow);
+  table+=lightColor*lightPower*open*shadow*.95*exp(-d*.007);
+  c=mix(c,table,1.-smoothstep(320.,850.,d));
+ }
+ float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))));
+ c*=1.-.14*dot(ndc,ndc);
+ c=mix(c,vec3(.098,.102,.098),unroll);
+ color=vec4(c+grain*.014,1.);
+}`
+function setupGL(){
+ const g=gl
+ function program(v,f){
+  let p=g.createProgram()
+  for(let [src,type] of [[v,g.VERTEX_SHADER],[f,g.FRAGMENT_SHADER]]){
+   const sh=g.createShader(type);g.shaderSource(sh,src);g.compileShader(sh)
+   if(!g.getShaderParameter(sh,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(sh))
+   g.attachShader(p,sh)
+  }
+  g.linkProgram(p)
+  if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error(g.getProgramInfoLog(p))
+  let loc={}
+  for(let i=0;i<g.getProgramParameter(p,g.ACTIVE_UNIFORMS);i++){
+   let name=g.getActiveUniform(p,i).name;loc[name]=g.getUniformLocation(p,name)
+  }
+  return {p,loc}
+ }
+ let lamp=program(vertex,fragment),floor=program(common+`
+ void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0.,1.);}`,ground)
+ const buf=g.createBuffer(),map=document.createElement('canvas')
+ map.width=2048;map.height=768
+ g.bindTexture(g.TEXTURE_2D,g.createTexture())
+ g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE)
+ g.bindBuffer(g.ARRAY_BUFFER,buf)
+ for(let [name,count,offset] of [['xyz',3,0],['material',1,12],['pattern',3,16]]){
+  let i=g.getAttribLocation(lamp.p,name)
+  g.enableVertexAttribArray(i);g.vertexAttribPointer(i,count,g.FLOAT,false,28,offset)
+ }
+ let scene,last
+ return (cam,key)=>{
+  if(key!==last){
+   let polys=pieces()
+   scene=buildScene(polys)
+   g.bufferData(g.ARRAY_BUFFER,scene.data,g.STATIC_DRAW)
+   let c=map.getContext('2d');c.setTransform(2048/480,0,0,768/180,0,0)
+   c.fillStyle='white';c.fillRect(0,0,480,180);c.fillStyle='black'
+   for(let p of polys){path(c,p);c.fill()}
+   g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,map)
+   g.generateMipmap(g.TEXTURE_2D);last=key
+  }
+  let d=min(1.6,devicePixelRatio),w=Math.round(stage.clientWidth*d),h=Math.round(stage.clientHeight*d)
+  if(stage.width!==w||stage.height!==h){stage.width=w;stage.height=h}
+  g.viewport(0,0,w,h)
+  let t=(s.temp-2000)/4000
+  function use({p,loc}){
+   g.useProgram(p)
+   const vals={...cam,screen:[w,h],lightColor:[1.36-.47*t,.68+.30*t,.24+.89*t],
+    lightPower:lit?s.level/100:0,sourceY:s.height,form:s.form,twist:s.form===4?0:s.twist*pi/180*(s.form===3?2:1)}
+   for(let k in loc){
+    let v=vals[k]
+    if(k==='layoutMap')g.uniform1i(loc[k],0)
+    else if(typeof v==='number')g.uniform1f(loc[k],v)
+    else g['uniform'+v.length+'fv'](loc[k],v)
+   }
+  }
+  g.clear(g.DEPTH_BUFFER_BIT);g.disable(g.DEPTH_TEST)
+  use(floor);g.drawArrays(g.TRIANGLES,0,3)
+  g.enable(g.DEPTH_TEST);use(lamp)
+  g.drawArrays(g.TRIANGLES,0,cam.unroll>0?scene.sheet:scene.data.length/7)
+ }
+}
+let paint
+try{if(gl)paint=setupGL()}catch(err){console.error(err)}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+let spin=!reduce.matches,elevation=.315,zoom=1,phase=0,lastTime=0
+function draw(){
+ if(queue)return
+ queue=true
+ requestAnimationFrame(now=>{
+  queue=false
+  const dt=lastTime?min(.18,(now-lastTime)/1000):.016;lastTime=now
+  if(spin&&!flat&&!phase&&!$('modal').open)angle=(angle+dt*.32)%(2*pi)
+  phase=reduce.matches||!paint?+flat:min(1,max(0,phase+(flat?1:-1)*dt*1.7))
+  render()
+  if(phase!==+flat||spin&&!flat&&!$('modal').open&&!document.hidden)draw();else lastTime=0
+ })
 }
 function render(){
+ let u=phase*phase*(3-2*phase),diagram=phase===1
+ stage.hidden=!paint||diagram;art.hidden=!stage.hidden
+ if(diagram||!paint){legacyRender();return}
+ let a=(angle-2*pi*Math.round(angle/(2*pi)))*(1-u),b=elevation*(1-u)
+ let w=stage.clientWidth,h=stage.clientHeight
+ let viewHeight=mix(max(327,274*h/w)/zoom,max(255,540*h/w),u)
+ let dist=520,look=[-sin(a)*cos(b),-sin(b),-cos(a)*cos(b)]
+ paint({look,eye:look.map(q=>-q*dist),rightAxis:[cos(a),0,-sin(a)],upAxis:[-sin(a)*sin(b),cos(b),-cos(a)*sin(b)],
+ viewScale:[2*dist*h/(viewHeight*w),2*dist/viewHeight],unroll:u},
+ [s.form,s.type,s.count,s.rows,s.wave,s.twist,s.gap].join('/'))
+}
+function motion(){
+ $('spin').textContent=spin?'Ⅱ  Pause':'▷  Orbit'
+ $('spin').setAttribute('aria-pressed',String(spin))
+ $('spin').classList.toggle('on',spin)
+ $('tools').style.visibility=flat?'hidden':'visible'
+ $('tools').classList.toggle('simple',!paint)
+ $('hint').textContent=flat?'480 × 180 mm · '+pieces().length+' pieces':paint?'Drag to orbit · Scroll or pinch to zoom':'Basic view · Drag to rotate'
+ $('ratio').textContent=Math.round(zoom*100)+'%'
+ draw()
+}
+function home(){angle=0;elevation=.315;zoom=1;motion()}
+function magnify(v){zoom=min(2.6,max(.65,v));motion()}
+$('spin').onclick=()=>{spin=!spin;motion()}
+$('minus').onclick=()=>magnify(zoom/1.18)
+$('plus').onclick=()=>magnify(zoom*1.18)
+$('ratio').onclick=home
+$('modal').onclose=draw
+document.onvisibilitychange=draw
+const pointers=new Map()
+function distance(){
+ const [a,b]=pointers.values()
+ return Math.hypot(a.x-b.x,a.y-b.y)
+}
+for(let el of [stage,art]){
+ el.onpointerdown=e=>{
+  if(flat)return
+  spin=false;motion()
+  el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+ }
+ el.onpointermove=e=>{
+  let last=pointers.get(e.pointerId)
+  if(!last)return
+  let old=pointers.size===2?distance():0
+  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY})
+  if(old>0&&paint)magnify(zoom*distance()/old)
+  else{
+   angle-=(e.clientX-last.x)*.011
+   elevation=max(.025,min(1.51,elevation+(e.clientY-last.y)*.008))
+   draw()
+  }
+ }
+ el.onlostpointercapture=e=>pointers.delete(e.pointerId)
+ el.ondblclick=home
+}
+stage.onwheel=e=>{if(!flat){e.preventDefault();magnify(zoom*Math.exp(-e.deltaY*.0012))}}
+stage.onwebglcontextlost=e=>{e.preventDefault();paint=null;sync()}
+stage.onwebglcontextrestored=()=>{paint=setupGL();sync()}
+function legacyRender(){
  let [W,H]=size(art),c=ctx,P=pieces()
  if(flat){c.fillStyle='#191a19';c.fillRect(0,0,W,H);c.fillStyle='#ffffff20';for(let x=0;x<W;x+=18)for(let y=0;y<H;y+=18)c.fillRect(x,y,1,1);plan(c,W,H,P,0,0,480,180);return}
  let scale=min(W/250,(H-116)/270),L=lit?s.level/100:0,t=(s.temp-2000)/4000
@@ -81,10 +546,12 @@ function render(){
  fill(wood,-13,44,26,46);oval(0,90,13,1.5,wood);glow(0,68,46,24,rgb(239,L))
  glow(0,-15,148,156,rgb(246,L*.48))
  function pt(x,y){
- let a=x*pi/240+angle,v=y/180,q=5*a+v*4.7+s.twist*v*.03
- let r=72+s.wave*(.57*cos(q)+.36*sin(v*pi*3+.3))
- return [r*sin(a),y-112+r*cos(a)*.114,r*cos(a),a,q]
+ let v=y/180,a=x*pi/240-pi,q=5*a+v*4.7+s.twist*v*.03
+ let [u,b,z]=wrap([x,y,s.form===0?finDepth(x,y):s.form===1?s.wave*.5:0])
+ let f=z*cos(angle)+u*sin(angle)
+ return [u*cos(angle)-z*sin(angle),-b+f*.114,f,a-angle,q]
  }
+ if(s.form===0)P=P.flatMap((p,i)=>Array.from({length:36},(_,j)=>p.map(([x,y])=>[x,j*5+y/36])))
  let faces=[]
  for(let p of P){
  let x=p.reduce((u,v)=>u+v[0],0)/p.length,y=p.reduce((u,v)=>u+v[1],0)/p.length,m=pt(x,y)
@@ -100,7 +567,7 @@ function render(){
  cloth.sort((a,b)=>a[0]-b[0])
  function mesh(front){
  for(let [z,p,y] of cloth){if((z>=0)!==front)continue
- let v=44+L*(front?340:132)*(.61+.39*sin(y*pi/180))*(.62+.38*abs(z)/75)
+ let v=44+L*(front?340:132)*(.61+.39*sin((y+s.height-20)*pi/180))*(.62+.38*abs(z)/75)
  path(c,p);c.strokeStyle=c.fillStyle=L?rgb(v):'#464540';c.lineWidth=.55;c.fill();c.stroke()}
  }
  function tiles(front){
@@ -116,50 +583,54 @@ function render(){
  }}
  mesh(false);tiles(false);mesh(true);tiles(true)
 }
-let drag
-art.onpointerdown=e=>{if(!flat){drag=e.clientX;art.setPointerCapture(e.pointerId)}}
-art.onpointermove=e=>{if(drag!=null){angle+=(e.clientX-drag)*.012;drag=e.clientX;draw()}}
-art.onlostpointercapture=()=>drag=null
 $('power').onclick=()=>{lit=!lit;sync()}
 $('flat').onclick=()=>{flat=true;sync()};$('shade').onclick=()=>{flat=false;sync()}
-$('reset').onclick=()=>{s={...defaults};angle=0;lit=true;sync()}
-$('shuffle').onclick=()=>{for(let [k,n,a,b,d] of fields.slice(0,5))s[k]=+(a+Math.round(Math.random()*(b-a)/d)*d).toFixed(1);s.type=(s.type+1+Math.floor(Math.random()*3))%4;sync()}
-function save(name,blob){
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Loomlight-'+names[s.type]+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+$('reset').onclick=()=>{s={...defaults};home();lit=true;choose(0)}
+$('shuffle').onclick=()=>{
+ choose((s.form+1+Math.floor(Math.random()*3))%4)
+ for(let [k,n,a,b,d] of fields.slice(0,5))s[k]=+(a+Math.round(Math.random()*(b-a)/d)*d).toFixed(1)
+ s.wave=max(9,s.wave);sync()
 }
-$('snap').onclick=()=>{render();art.toBlob(b=>save(flat?'panel.png':'lamp.png',b))}
+function save(name,blob){
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Loomlight-'+designName()+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('snap').onclick=()=>{phase=+flat;render();(stage.hidden?art:stage).toBlob(b=>save(flat?'panel.png':'lamp.png',b))}
 $('snap').ariaLabel='Save image'
 $('closeBtn').onclick=()=>$('modal').close()
 let patch
 $('exportBtn').onclick=()=>{
- patch=pieces().filter(p=>p.every(([x,y])=>x>=190&&x<=290&&y>=45&&y<=135)).map(p=>p.map(([x,y])=>[x-190,y-45]))
- $('info').textContent=names[s.type]+' · '+s.count+' × '+s.rows+' tiles. The sample includes '+patch.length+' complete tiles from the central 100 × 90 mm area.'
- $('modal').showModal();let [w,h]=size($('sample'));plan($('sample').getContext('2d'),w,h,patch,0,0,100,90)
+ patch=pieces().map(p=>s.form===0?p.map(([x,y])=>[x,mix(45,135,y/180)]):p).filter(p=>p.every(([x,y])=>x>=190&&x<=290&&y>=45&&y<=135))
+ $('info').textContent=designName()+' · '+pieces().length+' pieces. The sample contains '+patch.length+(s.form===0?' fin sections':' whole pieces')+' from the central 100 × 90 mm area.'
+ $('modal').showModal();let [w,h]=size($('sample'));plan($('sample').getContext('2d'),w,h,patch,190,45,100,90)
 }
 $('svgBtn').onclick=()=>save('panel.svg',new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="480mm" height="180mm" viewBox="0 0 480 180">'+pieces().map(p=>'<polygon points="'+p.map(a=>a.map(x=>x.toFixed(4)).join(',')).join(' ')+'"/>').join('')+'</svg>'],{type:'image/svg+xml'}))
-$('recipe').onclick=()=>save('settings.json',new Blob([JSON.stringify({pattern:names[s.type],...s,angle,lit},null,2)],{type:'application/json'}))
-$('stl').onclick=()=>{
+$('recipe').onclick=()=>save('settings.json',new Blob([JSON.stringify({pattern:designName(),...s,angle,lit,elevation,zoom},null,2)],{type:'application/json'}))
+$('stl').onclick=()=>exportSTL(patch,'sample.stl')
+$('full').onclick=()=>exportSTL(pieces(),'panel.stl')
+function exportSTL(polys,name){
  let tris=[]
- for(let p of patch){
- let n=p.length
- for(let i=1;i<n-1;i++){tris.push([[...p[0],0],[...p[i+1],0],[...p[i],0]],[[...p[0],1.2],[...p[i],1.2],[...p[i+1],1.2]])}
- p.forEach((a,i)=>{let b=p[(i+1)%n];tris.push([[...a,0],[...b,0],[...b,1.2]],[[...a,0],[...b,1.2],[...a,1.2]])})
- }
+ solids(polys,(a,b,c)=>tris.push([a,b,c]))
  let buf=new ArrayBuffer(84+50*tris.length),v=new DataView(buf);v.setUint32(80,tris.length,true)
  tris.forEach(([a,b,c],i)=>{
  let u=b.map((x,k)=>x-a[k]),w=c.map((x,k)=>x-a[k]),n=u.map((_,k)=>u[(k+1)%3]*w[(k+2)%3]-u[(k+2)%3]*w[(k+1)%3])
  ;[...n.map(x=>x/Math.hypot(...n)),...a,...b,...c].forEach((x,k)=>v.setFloat32(84+i*50+k*4,x,true))
- });save('sample.stl',new Blob([buf],{type:'model/stl'}))
+ });save(name,new Blob([buf],{type:'model/stl'}))
 }
 $('loadBtn').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  try{
  let v=JSON.parse(await e.target.files[0].text())
+ v.form??=4;v.height??=20
+ if(!Number.isInteger(v.form)||v.form<0||v.form>4)throw Error()
+ let saved=s.form;s.form=v.form;configure();s.form=saved
  if(!Number.isInteger(v.type)||!names[v.type]||!Number.isFinite(v.angle)||typeof v.lit!=='boolean'||fields.some(([k,n,a,b,d])=>!Number.isFinite(v[k])||v[k]<a||v[k]>b||abs((v[k]-a)/d-Math.round((v[k]-a)/d))>1e-6))throw Error()
  for(let key in defaults)s[key]=v[key]
- angle=v.angle;lit=v.lit;sync()
- }catch{alert('Choose a valid Loomlight settings JSON file.')}
+ angle=v.angle;lit=v.lit;spin=false
+ zoom=Number.isFinite(v.zoom)?min(2.6,max(.65,v.zoom)):1
+ elevation=Number.isFinite(v.elevation)?min(1.51,max(.025,v.elevation)):.315
+ sync()
+ }catch{sync();alert('Choose a valid Loomlight settings JSON file.')}
  e.target.value=''
 }
-window.onresize=draw;sync()
+window.onresize=draw;choose(0)
 </script></html>
