@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loomlight — Textile lighting studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191a19;color:#f6f2e9;font:14px Arial,sans-serif;--gold:#ffc790;--line:#ffffff20}button,input{font:inherit;cursor:pointer}button{background:transparent;color:inherit;border:1px solid var(--line);border-radius:8px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover{background:#ffffff12}button:active{transform:scale(.98)}.gold{background:var(--gold);color:#241c14;border:none;font-weight:600}.gold:hover{background:#ffdbb5}header,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}header{height:74px;padding:0 30px;border-bottom:1px solid var(--line)}.logo{font:26px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:12px}.logo small{font:13px Arial;color:#b4b4ad;letter-spacing:0;border-left:1px solid var(--line);padding-left:18px;margin-left:7px}svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.logo svg{color:var(--gold);width:34px;height:36px}main{display:grid;grid-template-columns:1fr 350px;min-height:calc(100dvh - 74px)}section{position:relative;overflow:hidden;min-height:630px}#art{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}#art:active{cursor:grabbing}.top,.bottom{position:absolute;left:30px;right:30px;display:flex;justify-content:space-between;align-items:center}.top{top:26px}.bottom{bottom:24px;color:#d1cbc0;font-size:12px}.switch{border:1px solid var(--line);background:#161615a6;border-radius:10px;display:flex;padding:4px}.switch button{font-size:13px;border:none;color:#bbb9b3;padding:9px 14px}.switch .on{color:white;background:#ffffff20}#shuffle{background:#16161591}#hint{display:flex;align-items:center;gap:8px}.bottom button{background:#18181899}aside{background:#1e1f1e;border-left:1px solid var(--line);padding:26px 25px;display:flex;flex-direction:column;justify-content:center;gap:20px}h1{font:32px Georgia;margin:0;letter-spacing:-1px}h2{font:11px Arial;text-transform:uppercase;letter-spacing:1.65px;color:#b7b6af;margin:0 0 15px}.patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.patterns button{flex-direction:column;padding:9px 0;font-size:12px;color:#c2bfb7;gap:5px}.patterns canvas{width:48px;height:44px}.patterns .on{border-color:var(--gold);color:var(--gold);background:#ffc7900b}article,footer{border-top:1px solid var(--line);padding-top:20px}label{display:block;font-size:13px}output{color:var(--gold);font:12px monospace}input[type=range]{display:block;appearance:none;width:100%;height:4px;margin:13px 0 19px;border-radius:5px;background:linear-gradient(to right,var(--gold) var(--val),#494944 var(--val))}input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:#ffdbb7}input::-moz-range-thumb{background:#ffdbb7;border:0;border-radius:50%}label:last-child input{margin-bottom:5px}footer{color:#bdbbb5;font-size:12px}#reset{border:none;padding:6px;color:#cbc8bf;font-size:12px}dialog{color:inherit;background:#242524;border:1px solid #555;border-radius:16px;width:min(94vw,470px);padding:25px}dialog::backdrop{background:#0009}p{line-height:1.55;color:#cccac2}dialog button.download{display:flex;width:100%;margin-top:10px}#sample{width:100%;height:126px;background:#161615;border-radius:9px}#temp{background:linear-gradient(90deg,#ffab52,#fff6df,#c6deff)}#power.on{color:var(--gold)}@media(max-width:800px){main{display:block}section{height:62dvh;min-height:430px}aside{border-top:1px solid var(--line);padding:22px}header{height:62px;padding:0 14px}.logo small,.hide{display:none}.logo{font-size:22px;gap:6px}.top,.bottom{left:13px;right:13px}.top{top:12px}.bottom{bottom:12px}.switch button,button{padding:9px 10px;font-size:12px}.patterns button{flex-direction:row;flex-wrap:wrap}.row{gap:6px}}
+</style>
+<header><div class="logo"><svg viewBox="0 0 36 36" id="mark"></svg>Loomlight<small>Textile lighting studio</small></div><div class="row"><button id="snap"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span class="hide">Save image</span></button><button class="gold" id="exportBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Export pattern</button></div></header>
+<main><section><canvas id="art"></canvas><div class="top"><div class="switch"><button id="shade" class="on">3D shade</button><button id="flat">Flat pattern</button></div><button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 6h3q3 0 6 6t6 6h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Generate</button></div><div class="bottom"><span id="hint"></span><button id="power" class="on"></button></div></section>
+<aside><div class="row"><h1>Shade design</h1><div><button style="font-size:12px;padding:6px" id="loadBtn">Load</button><input type="file" accept=".json" hidden id="file"><button id="reset">↺ &nbsp; Reset</button></div></div><div><h2>Pattern</h2><div class="patterns" id="patterns"></div></div><article id="form"><h2>Geometry</h2></article><article id="light"><h2>Light source</h2></article><footer>Flat panel <span>480 × 180 mm</span></footer></aside></main>
+<dialog id="modal"><div class="row"><h1>Fabrication study</h1><button id="closeBtn">✕</button></div><p id="info"></p><canvas id="sample"></canvas><p>Start with the 1.2 mm thick sample. At 0.2 mm layers, pause after layer 3, secure open mesh flat and clear of the toolhead, then resume. Check slicer paths, adhesion and bending before scaling up.</p><p>The shade is a visual concept. Form it with supports or tension. Mounts, seams and lamp hardware are excluded. Use a cool LED with clearance and verify temperatures.</p><button class="download gold" id="stl">Download sample STL</button><button class="download" id="svgBtn">Download full panel SVG</button><button class="download" id="recipe">Save design settings</button></dialog>
+<script>
+const $=id=>document.getElementById(id), art=$('art'), ctx=art.getContext('2d'),pi=Math.PI,{sin,cos,abs,max,min}=Math
+$('mark').innerHTML=Array.from({length:7},(_,i)=>'<ellipse cx="18" cy="18" rx="6" ry="16" stroke-width="1.1" transform="rotate('+i*26+' 18 18)"/>').join('')
+const names=['Ripple','Facet','Reed','Petal'],defaults={type:0,count:60,rows:12,wave:16,twist:12,gap:1.4,temp:2700,level:86}
+let s={...defaults},angle=0,lit=true,flat=false,queue=false
+const fields=[['count','Columns',32,80,2,''],['rows','Rows',6,24,2,''],['wave','Wave depth',0,24,1,' mm'],['twist','Twist',-60,60,1,'°'],['gap','Nominal gap',1,3,.1,' mm'],['temp','Temperature',2000,6000,100,' K'],['level','Brightness',0,100,1,'%']]
+function draw(){if(!queue){queue=true;requestAnimationFrame(()=>{queue=false;render()})}}
+function sync(){
+ fields.forEach(([k,n,a,b,d,u])=>{let el=$(k);el.value=s[k];el.style.setProperty('--val',100*(s[k]-a)/(b-a)+'%');$(k+'Val').value=s[k]+u})
+ ;[...$('patterns').children].forEach((el,i)=>el.classList.toggle('on',s.type===i))
+ $('power').innerHTML='<svg viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9ZM10 21h4"/></svg>Light '+(lit?'on':'off')
+ $('power').classList.toggle('on',lit);$('power').style.visibility=flat?'hidden':'visible'
+ $('flat').classList.toggle('on',flat);$('shade').classList.toggle('on',!flat)
+ $('hint').innerHTML=flat?'480 × 180 mm · '+s.count*s.rows+' pieces':'<svg viewBox="0 0 24 24"><path d="M4 9a10 5 0 1 1 4 7m-3-4 3 4-4 3"/></svg>Drag to rotate'
+ art.style.cursor=flat?'default':'grab';draw()
+}
+fields.forEach(([k,n,a,b,d,u],i)=>{
+ let lab=document.createElement('label');lab.innerHTML='<span class="row">'+n+'<output id="'+k+'Val"></output></span><input type="range" id="'+k+'" min="'+a+'" max="'+b+'" step="'+d+'">';$(i<5?'form':'light').append(lab);$(k).oninput=e=>{s[k]=+e.target.value;sync()}
+})
+function tile(i,j){
+ let w=480/s.count,h=180/s.rows,g=s.gap/2,x=i*w+g,y=j*h+g,a=w-2*g,b=h-2*g
+ let pts=[[[0,0],[1,0],[1,1],[0,1]],[[.5,0],[1,.5],[.5,1],[0,.5]],[[.25,0],[.75,0],[1,.13],[1,.87],[.75,1],[.25,1],[0,.87],[0,.13]],[[0,.28],[.2,.08],[.55,0],[1,.12],[1,.72],[.8,.92],[.45,1],[0,.88]]][s.type]
+ return pts.map(([u,v])=>[x+a*u,y+b*v])
+}
+function shift(y){return s.wave*sin(y*pi/90)+s.twist*480/360*(y/180-.5)}
+function pieces(){
+ let out=[]
+ for(let j=0;j<s.rows;j++)for(let i=0;i<s.count;i++){
+ // Use an affine shear per cell so even narrow petal facets stay convex.
+ let w=480/s.count,h=180/s.rows,x0=i*w,y0=j*h
+ let bounds=[y0,y0+h].map(y=>[x0,x0+w].map(x=>x+shift(y)*sin(pi*x/480)))
+ let [a,b]=bounds.map(([l,r])=>(l+r)/2)
+ let ratio=min(...bounds.map(([l,r])=>(r-l)/w))
+ let poly=tile(i,j).map(([x,y])=>[a+(b-a)*(y-y0)/h+(x-x0-w/2)*ratio,y])
+ out.push(poly)}
+ return out
+}
+function path(c,p){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath()}
+names.forEach((name,i)=>{
+ let el=document.createElement('button');el.innerHTML='<canvas width="96" height="88"></canvas>'+name;$('patterns').append(el)
+ el.onclick=()=>{s.type=i;sync()};let c=el.firstChild.getContext('2d');s.type=i;c.strokeStyle='#e2c4a5';c.lineWidth=1.5
+ for(let j=-1;j<5;j++)for(let k=-1;k<7;k++){path(c,tile(k,j).map(([x,y])=>[x*2+(i===0?6*sin(y/9):0),y*1.5]));c.stroke()}
+});s.type=0
+function size(c){
+ let d=min(2,devicePixelRatio),w=c.clientWidth,h=c.clientHeight
+ c.width=w*d;c.height=h*d;c.getContext('2d').scale(d,d);return [w,h]
+}
+function plan(c,w,h,polys,x,y,W,H){
+ let a=min(w*.88/W,h*.72/H);c.save();c.translate((w-W*a)/2,(h-H*a)/2);c.scale(a,a);c.translate(-x,-y)
+ c.strokeStyle='#ffffff30';c.lineWidth=1/a;c.strokeRect(x,y,W,H)
+ c.fillStyle='#ffce99';for(let p of polys){path(c,p);c.fill()}c.restore()
+}
+function render(){
+ let [W,H]=size(art),c=ctx,P=pieces()
+ if(flat){c.fillStyle='#191a19';c.fillRect(0,0,W,H);c.fillStyle='#ffffff20';for(let x=0;x<W;x+=18)for(let y=0;y<H;y+=18)c.fillRect(x,y,1,1);plan(c,W,H,P,0,0,480,180);return}
+ let scale=min(W/250,(H-116)/270),L=lit?s.level/100:0,t=(s.temp-2000)/4000
+ let rgb=(v,a=1)=>'rgba('+[v*(1.27-.28*t),v*(.75+.25*t),v*(.34+.78*t)].map(Math.round).join(',')+','+a+')'
+ const fill=(style,x,y,w,h)=>{c.fillStyle=style;c.fillRect(x,y,w,h)}
+ function glow(x,y,w,h,color){c.save();c.translate(x,y);c.scale(w,h);let g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'transparent');fill(g,-1,-1,2,2);c.restore()}
+ function oval(x,y,w,h,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,w,h,0,0,pi*2);c.fill()}
+ c.translate(W/2,H/2);c.scale(scale,scale)
+ let ww=W/scale,hh=H/scale
+ fill('#191917',-ww,-hh,ww*2,hh*2)
+ glow(-22,-32,290,280,rgb(124,.15+L*.65))
+ let floor=c.createLinearGradient(0,67,0,178);floor.addColorStop(0,'#38312b');floor.addColorStop(1,'#121212');fill(floor,-ww,67,2*ww,hh)
+ glow(0,88,220,77,rgb(214,L*.8));glow(0,111,114,19,'#100d09')
+ oval(0,111,56,7,'#110d09')
+ let wood=c.createLinearGradient(-54,0,54,0)
+ ;['#34241b','#97623d','#c18a57','#905b36','#70452b','#39271c'].forEach((v,i)=>wood.addColorStop(i/5,v))
+ oval(0,108,54,7,wood);fill(wood,-54,90,108,18)
+ for(let k=0;k<95;k++){let x=53.9*sin(29*k);fill('rgba(44,17,4,.18)',x,90,.2,17+6*cos(Math.asin(x/54)))}
+ oval(0,90,54,7,'#e5ad72');oval(0,90,53,6.4,'#96613a');glow(0,89,69,14,rgb(238,L))
+ fill(wood,-13,44,26,46);oval(0,90,13,1.5,wood);glow(0,68,46,24,rgb(239,L))
+ glow(0,-15,148,156,rgb(246,L*.48))
+ function pt(x,y){
+ let a=x*pi/240+angle,v=y/180,q=5*a+v*4.7+s.twist*v*.03
+ let r=72+s.wave*(.57*cos(q)+.36*sin(v*pi*3+.3))
+ return [r*sin(a),y-112+r*cos(a)*.114,r*cos(a),a,q]
+ }
+ let faces=[]
+ for(let p of P){
+ let x=p.reduce((u,v)=>u+v[0],0)/p.length,y=p.reduce((u,v)=>u+v[1],0)/p.length,m=pt(x,y)
+ faces.push({p,m,y})
+ }
+ faces.sort((a,b)=>a.m[2]-b.m[2])
+ // A continuous illuminated textile beneath the individual tiles
+ let cloth=[]
+ for(let i=0;i<112;i++)for(let j=0;j<30;j++){
+ let x=i*480/112,y=j*6,d=480/112,m=pt(x+d/2,y+3)
+ cloth.push([m[2],[pt(x,y),pt(x+d,y),pt(x+d,y+6),pt(x,y+6)],y])
+ }
+ cloth.sort((a,b)=>a[0]-b[0])
+ function mesh(front){
+ for(let [z,p,y] of cloth){if((z>=0)!==front)continue
+ let v=44+L*(front?340:132)*(.61+.39*sin(y*pi/180))*(.62+.38*abs(z)/75)
+ path(c,p);c.strokeStyle=c.fillStyle=L?rgb(v):'#464540';c.lineWidth=.55;c.fill();c.stroke()}
+ }
+ function tiles(front){
+ for(let {p,m,y} of faces){
+ let [x,Y,z,a,q]=m;if((z>=0)!==front)continue
+ let h=sin(pi*y/180),f=abs(cos(a)),r=sin(q)*s.wave/24
+ let v=(.54+.46*f)*(.66+.34*h)*(1+.34*r)*(.89+.11*cos(a*8+y*.04))
+ let base=66+58*v+21*r-23*sin(a)
+ let col=val=>L?rgb((front?1:.53)*(base*.45+L*238*v)*val):'rgb('+[1,.98,.92].map(g=>base*val*g)+')'
+ let pts=p.map(([u,b])=>pt(u,b));path(c,pts)
+ let g=c.createLinearGradient(pts[0][0],pts[0][1],pts[1][0],pts[1][1]);g.addColorStop(0,col(1.18));g.addColorStop(.23,col(1.04));g.addColorStop(1,col(.81))
+ c.fillStyle=g;c.fill();c.strokeStyle=col(.68);c.lineWidth=.24;c.stroke()
+ }}
+ mesh(false);tiles(false);mesh(true);tiles(true)
+}
+let drag
+art.onpointerdown=e=>{if(!flat){drag=e.clientX;art.setPointerCapture(e.pointerId)}}
+art.onpointermove=e=>{if(drag!=null){angle+=(e.clientX-drag)*.012;drag=e.clientX;draw()}}
+art.onlostpointercapture=()=>drag=null
+$('power').onclick=()=>{lit=!lit;sync()}
+$('flat').onclick=()=>{flat=true;sync()};$('shade').onclick=()=>{flat=false;sync()}
+$('reset').onclick=()=>{s={...defaults};angle=0;lit=true;sync()}
+$('shuffle').onclick=()=>{for(let [k,n,a,b,d] of fields.slice(0,5))s[k]=+(a+Math.round(Math.random()*(b-a)/d)*d).toFixed(1);s.type=(s.type+1+Math.floor(Math.random()*3))%4;sync()}
+function save(name,blob){
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Loomlight-'+names[s.type]+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('snap').onclick=()=>{render();art.toBlob(b=>save(flat?'panel.png':'lamp.png',b))}
+$('snap').ariaLabel='Save image'
+$('closeBtn').onclick=()=>$('modal').close()
+let patch
+$('exportBtn').onclick=()=>{
+ patch=pieces().filter(p=>p.every(([x,y])=>x>=190&&x<=290&&y>=45&&y<=135)).map(p=>p.map(([x,y])=>[x-190,y-45]))
+ $('info').textContent=names[s.type]+' · '+s.count+' × '+s.rows+' tiles. The sample includes '+patch.length+' complete tiles from the central 100 × 90 mm area.'
+ $('modal').showModal();let [w,h]=size($('sample'));plan($('sample').getContext('2d'),w,h,patch,0,0,100,90)
+}
+$('svgBtn').onclick=()=>save('panel.svg',new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="480mm" height="180mm" viewBox="0 0 480 180">'+pieces().map(p=>'<polygon points="'+p.map(a=>a.map(x=>x.toFixed(4)).join(',')).join(' ')+'"/>').join('')+'</svg>'],{type:'image/svg+xml'}))
+$('recipe').onclick=()=>save('settings.json',new Blob([JSON.stringify({pattern:names[s.type],...s,angle,lit},null,2)],{type:'application/json'}))
+$('stl').onclick=()=>{
+ let tris=[]
+ for(let p of patch){
+ let n=p.length
+ for(let i=1;i<n-1;i++){tris.push([[...p[0],0],[...p[i+1],0],[...p[i],0]],[[...p[0],1.2],[...p[i],1.2],[...p[i+1],1.2]])}
+ p.forEach((a,i)=>{let b=p[(i+1)%n];tris.push([[...a,0],[...b,0],[...b,1.2]],[[...a,0],[...b,1.2],[...a,1.2]])})
+ }
+ let buf=new ArrayBuffer(84+50*tris.length),v=new DataView(buf);v.setUint32(80,tris.length,true)
+ tris.forEach(([a,b,c],i)=>{
+ let u=b.map((x,k)=>x-a[k]),w=c.map((x,k)=>x-a[k]),n=u.map((_,k)=>u[(k+1)%3]*w[(k+2)%3]-u[(k+2)%3]*w[(k+1)%3])
+ ;[...n.map(x=>x/Math.hypot(...n)),...a,...b,...c].forEach((x,k)=>v.setFloat32(84+i*50+k*4,x,true))
+ });save('sample.stl',new Blob([buf],{type:'model/stl'}))
+}
+$('loadBtn').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+ try{
+ let v=JSON.parse(await e.target.files[0].text())
+ if(!Number.isInteger(v.type)||!names[v.type]||!Number.isFinite(v.angle)||typeof v.lit!=='boolean'||fields.some(([k,n,a,b,d])=>!Number.isFinite(v[k])||v[k]<a||v[k]>b||abs((v[k]-a)/d-Math.round((v[k]-a)/d))>1e-6))throw Error()
+ for(let key in defaults)s[key]=v[key]
+ angle=v.angle;lit=v.lit;sync()
+ }catch{alert('Choose a valid Loomlight settings JSON file.')}
+ e.target.value=''
+}
+window.onresize=draw;sync()
+</script></html>
